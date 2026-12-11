@@ -1,7 +1,7 @@
 +++
 title = "The Factory Must Move: Multi-Zone Spot Failover for Factorio with GKE ComputeClasses"
-date = 2026-11-23T14:30:00-07:00
-draft = true
+date = 2026-12-11T14:07:00-07:00
+draft = false
 images = ["/images/factorio-compute-class/factorio-compute-class.png"]
 categories = ["Projects", "Kubernetes"]
 tags = ["factorio", "gaming", "gke", "gcp", "kubernetes", "compute-classes", "spot-vms", "agent-substrate", "gvisor", "tutorial"]
@@ -23,7 +23,7 @@ So how do I stay on Spot pricing without putting Sunday night at the mercy of a 
 
 ## Letting GKE Pick the Zone with ComputeClasses
 
-You *could* wire up multi-zone Spot fallback by hand with three separate node pools, manual taints, and affinity weights. But I've got a factrory to build and I don't have time for all that.
+You *could* wire up multi-zone Spot fallback by hand with three separate node pools, manual taints, and affinity weights. But I've got a factory to build and I don't have time for all that.
 
 A GKE ComputeClass puts the entire fallback cascade inside one Kubernetes object. Setting `locationPolicy: ANY` across zones a, b, c, and f tells GKE to look for a Spot `n2-standard-2` first, then a Spot `n2-standard-4`, and finally an On-Demand `n2-standard-2` if Spot is dry region-wide. Because `nodePoolAutoCreation` is enabled, GKE spins up temporary node pools only when someone connects and deletes them once the worker pool scales back to zero.
 
