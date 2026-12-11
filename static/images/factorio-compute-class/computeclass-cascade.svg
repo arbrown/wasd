@@ -1,0 +1,367 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" role="img" aria-labelledby="title desc">
+  <title id="title">Multi-Zone GKE ComputeClass Priority Cascade for Factorio on Agent Substrate</title>
+  <desc id="desc">Factorio-themed architecture diagram showing the factorio-substrate-worker ComputeClass cascading from Priority 1 Spot n2-standard-2 across us-central1-a/b/c/f, to Priority 2 Spot n2-standard-4, to Priority 3 On-Demand n2-standard-2, with Intel Ice Lake CPUID pinning, Active Migration back to Spot, and a regional Cloud Storage bucket feeding snapshots to every zone.</desc>
+
+  <defs>
+    <!-- Subtle espresso drafting grid background matching wasd.drewbrown.me -->
+    <pattern id="bg-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#3c2614" stroke-width="0.9" opacity="0.65" />
+    </pattern>
+
+    <!-- Drop shadows -->
+    <filter id="shadow" x="-10%" y="-10%" width="124%" height="130%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur" />
+      <feOffset in="blur" dx="0" dy="4" result="offsetBlur" />
+      <feComponentTransfer in="offsetBlur" result="shadowAlpha">
+        <feFuncA type="linear" slope="0.58" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="shadowAlpha" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="glow-green" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="glow-amber" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Hazard stripe pattern -->
+    <pattern id="hazard-stripes" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="14" fill="#d99b26" />
+      <rect x="7" width="7" height="14" fill="#231f1c" />
+    </pattern>
+
+    <pattern id="hazard-red" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="12" fill="#8b261d" opacity="0.48" />
+      <rect x="6" width="6" height="12" fill="#211210" opacity="0.55" />
+    </pattern>
+
+    <!-- Steel gradients -->
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221409" />
+      <stop offset="100%" stop-color="#170d05" />
+    </linearGradient>
+
+    <linearGradient id="panel-steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c4450" />
+      <stop offset="100%" stop-color="#20252d" />
+    </linearGradient>
+
+    <linearGradient id="panel-warm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#483726" />
+      <stop offset="100%" stop-color="#281d13" />
+    </linearGradient>
+
+    <linearGradient id="factorio-orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffa94d" />
+      <stop offset="100%" stop-color="#d96b00" />
+    </linearGradient>
+
+    <!-- Steel chest gradients (matching gateway-sidecar.svg) -->
+    <linearGradient id="chest-top-rib" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b93a2" />
+      <stop offset="35%" stop-color="#e8eff7" />
+      <stop offset="65%" stop-color="#d2dbe6" />
+      <stop offset="100%" stop-color="#697180" />
+    </linearGradient>
+    <linearGradient id="chest-front-rib" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#353942" />
+      <stop offset="45%" stop-color="#646b77" />
+      <stop offset="100%" stop-color="#2e3138" />
+    </linearGradient>
+    <linearGradient id="chest-rim-v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4cdd8" />
+      <stop offset="50%" stop-color="#868f9b" />
+      <stop offset="100%" stop-color="#5d646f" />
+    </linearGradient>
+    <linearGradient id="chest-front-pillar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8c94a0" />
+      <stop offset="65%" stop-color="#5e646e" />
+      <stop offset="100%" stop-color="#4e463e" />
+    </linearGradient>
+
+    <!-- Reusable 8-tooth gear -->
+    <g id="gear">
+      <path d="M -4,-22 L 4,-22 L 5,-17 L 10,-15 L 14,-18 L 18,-14 L 15,-10 L 17,-5 L 22,-4 L 22,4 L 17,5 L 15,10 L 18,14 L 14,18 L 10,15 L 5,17 L 4,22 L -4,22 L -5,17 L -10,15 L -14,18 L -18,14 L -15,10 L -17,5 L -22,4 L -22,-4 L -17,-5 L -15,-10 L -18,-14 L -14,-18 L -10,-15 L -5,-17 Z"
+            stroke="#161412" stroke-width="1.8" stroke-linejoin="round" />
+      <circle cx="0" cy="0" r="12" fill="none" stroke="#161412" stroke-width="1.8" opacity="0.55" />
+      <circle cx="0" cy="0" r="6" fill="#181c22" stroke="#161412" stroke-width="1.6" />
+    </g>
+
+    <!-- Factorio steel chest (scaled from gateway-sidecar.svg, 68x62) -->
+    <g id="steel-chest">
+      <rect x="6" y="26" width="66" height="36" rx="2" fill="#0c0e11" opacity="0.55" />
+      <rect x="6" y="3" width="56" height="29" fill="#23252d" stroke="#14161a" stroke-width="1.5" />
+      <rect x="13" y="5" width="6" height="26" fill="url(#chest-top-rib)" stroke="#262932" stroke-width="0.8" />
+      <rect x="22" y="5" width="6" height="26" fill="url(#chest-top-rib)" stroke="#262932" stroke-width="0.8" />
+      <rect x="31" y="5" width="6" height="26" fill="url(#chest-top-rib)" stroke="#262932" stroke-width="0.8" />
+      <rect x="40" y="5" width="6" height="26" fill="url(#chest-top-rib)" stroke="#262932" stroke-width="0.8" />
+      <rect x="49" y="5" width="6" height="26" fill="url(#chest-top-rib)" stroke="#262932" stroke-width="0.8" />
+      <rect x="7" y="2" width="54" height="3.5" fill="#8c95a2" stroke="#181a1f" stroke-width="1.2" />
+      <path d="M 2,1 L 9,1 L 9,6 L 7.5,6 L 7.5,26 L 9,26 L 9,32 L 2,32 L 2,24 L 3.5,24 L 3.5,9 L 2,9 Z" fill="url(#chest-rim-v)" stroke="#181a1f" stroke-width="1.3" />
+      <path d="M 66,1 L 59,1 L 59,6 L 60.5,6 L 60.5,26 L 59,26 L 59,32 L 66,32 L 66,24 L 64.5,24 L 64.5,9 L 66,9 Z" fill="url(#chest-rim-v)" stroke="#181a1f" stroke-width="1.3" />
+      <path d="M 3,31 L 65,31 L 65,60 L 58,60 L 56,58 L 12,58 L 10,60 L 3,60 Z" fill="url(#chest-front-pillar)" stroke="#16181c" stroke-width="1.5" />
+      <rect x="9.5" y="34.5" width="49" height="20.5" fill="#1b1d23" stroke="#111317" stroke-width="1.2" />
+      <rect x="13" y="35" width="6" height="19.5" fill="url(#chest-front-rib)" />
+      <rect x="22" y="35" width="6" height="19.5" fill="url(#chest-front-rib)" />
+      <rect x="31" y="35" width="6" height="19.5" fill="url(#chest-front-rib)" />
+      <rect x="40" y="35" width="6" height="19.5" fill="url(#chest-front-rib)" />
+      <rect x="49" y="35" width="6" height="19.5" fill="url(#chest-front-rib)" />
+      <path d="M 2.5,30 L 9,28.5 L 11,30.5 L 57,30.5 L 59,28.5 L 65.5,30 L 65.5,35 L 2.5,35 Z" fill="#939ca8" stroke="#181a1f" stroke-width="1.3" />
+      <line x1="4" y1="31.5" x2="64" y2="31.5" stroke="#eef4fb" stroke-width="1.4" />
+      <rect x="26.5" y="34.5" width="15" height="11" rx="1.5" fill="#181a20" stroke="#474d57" stroke-width="1" />
+      <rect x="28.5" y="40.5" width="11" height="3.8" rx="0.8" fill="#dfd08c" stroke="#1a1c20" stroke-width="1" />
+    </g>
+
+    <!-- Single belt chevron pointing RIGHT -->
+    <g id="chev-r">
+      <polygon points="1,3 7,3 12,8 7,13 1,13 6,8" fill="#f5c400" stroke="#3d2e00" stroke-width="0.9" stroke-linejoin="round" />
+    </g>
+
+    <!-- Arrowhead markers -->
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#f59f00" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#51cf66" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#74c0fc" />
+    </marker>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1120" height="620" fill="url(#bg-grad)" />
+  <rect width="1120" height="620" fill="url(#bg-grid)" />
+
+  <!-- Outer dashed GKE Region Frame -->
+  <rect x="24" y="28" width="1072" height="568" rx="12" fill="#140c05" fill-opacity="0.45" stroke="#d9822b" stroke-width="2.2" stroke-dasharray="12 6" />
+
+  <!-- Header Plate -->
+  <g transform="translate(48, 12)" filter="url(#shadow)">
+    <rect x="0" y="0" width="440" height="32" rx="5" fill="#281d13" stroke="#d9822b" stroke-width="2" />
+    <rect x="3" y="3" width="12" height="26" rx="2" fill="url(#hazard-stripes)" />
+    <text x="26" y="21" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f9e6d2" letter-spacing="0.04em">GKE CUSTOM COMPUTECLASS · us-central1</text>
+  </g>
+
+  <!-- Ice Lake stamp in header right -->
+  <g transform="translate(772, 12)" filter="url(#shadow)">
+    <rect x="0" y="0" width="300" height="32" rx="5" fill="#182230" stroke="#74c0fc" stroke-width="1.8" />
+    <circle cx="16" cy="16" r="5" fill="#74c0fc" />
+    <text x="28" y="20.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#d0ebff">minCpuPlatform: &quot;Intel Ice Lake&quot;</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- LEFT COLUMN: ZONAL CONTROL NODE (control-pool)                      -->
+  <!-- =================================================================== -->
+  <g transform="translate(48, 78)" filter="url(#shadow)">
+    <rect x="0" y="0" width="206" height="302" rx="8" fill="url(#panel-warm)" stroke="#8c6d46" stroke-width="2" />
+    <rect x="0" y="0" width="206" height="26" rx="8" fill="#3a2a19" />
+    <rect x="0" y="18" width="206" height="8" fill="#3a2a19" />
+    <rect x="4" y="4" width="198" height="7" rx="2" fill="url(#hazard-stripes)" opacity="0.85" />
+
+    <text x="103" y="46" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#ffd43b" letter-spacing="0.05em">CONTROL-POOL (1 VM)</text>
+    <text x="103" y="63" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#d4b896">us-central1-a · pinned</text>
+
+    <!-- Gateway box -->
+    <rect x="16" y="78" width="174" height="84" rx="6" fill="#1c150e" stroke="#e67700" stroke-width="1.8" />
+    <circle cx="30" cy="94" r="4" fill="#51cf66" filter="url(#glow-green)" />
+    <text x="41" y="98" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="800" fill="#f9e6d2">factorio-gateway</text>
+    <text x="24" y="117" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.3" fill="#ffe066">UDP hostPort :34197-34200</text>
+    <text x="24" y="133" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.3" fill="#d4b896">1s preemption watcher</text>
+    <text x="24" y="149" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.7" fill="#a9e34b">e2-medium Spot (~$9.51/mo idle)</text>
+
+    <!-- Substrate box -->
+    <rect x="16" y="176" width="174" height="58" rx="6" fill="#1c150e" stroke="#6e563a" stroke-width="1.4" />
+    <text x="103" y="198" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#f2d9b2">Substrate Control Plane</text>
+    <text x="103" y="215" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.4" fill="#c7ab88">atenet-router · postgres 10Gi</text>
+
+    <!-- WorkerPool selector card -->
+    <rect x="16" y="248" width="174" height="40" rx="5" fill="#17202b" stroke="#5c7cfa" stroke-width="1.3" />
+    <text x="103" y="264" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#a5d8ff">WorkerPool nodeSelector:</text>
+    <text x="103" y="279" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#f9e6d2">factorio-substrate-worker</text>
+  </g>
+
+  <!-- Yellow conveyor belt from Control-Pool to ComputeClass Cascade -->
+  <g transform="translate(255, 160)">
+    <rect x="0" y="0" width="60" height="16" rx="2" fill="#2c3035" stroke="#16181b" stroke-width="1.2" />
+    <rect x="0" y="0" width="60" height="2.8" fill="#858e99" />
+    <rect x="0" y="13.2" width="60" height="2.8" fill="#858e99" />
+    <use href="#chev-r" x="2" y="0" />
+    <use href="#chev-r" x="17" y="0" />
+    <use href="#chev-r" x="32" y="0" />
+    <use href="#chev-r" x="47" y="0" />
+    <text x="30" y="-8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#ffd43b">WS / scale</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- CENTER-RIGHT: COMPUTECLASS 3-TIER CASCADE                           -->
+  <!-- =================================================================== -->
+  <g id="cascade-frame" transform="translate(316, 66)">
+    <!-- Outer ComputeClass container -->
+    <rect x="0" y="0" width="600" height="328" rx="10" fill="#191f28" stroke="#5b6a7e" stroke-width="2" filter="url(#shadow)" />
+    <text x="18" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#f9e6d2">COMPUTECLASS: factorio-substrate-worker</text>
+    <text x="582" y="23" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#adb5bd">locationPolicy: ANY · nodePoolAutoCreation</text>
+
+    <!-- ============ PRIORITY 1 (PREFERRED) ============ -->
+    <g transform="translate(16, 36)">
+      <rect x="0" y="0" width="568" height="118" rx="7" fill="url(#panel-steel)" stroke="#51cf66" stroke-width="2.2" />
+      <!-- Header pill -->
+      <rect x="12" y="10" width="88" height="20" rx="4" fill="#1d4428" stroke="#51cf66" stroke-width="1.2" />
+      <text x="56" y="24" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#8ce99a">PRIORITY 1</text>
+      <text x="112" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#f9e6d2">Spot · n2-standard-2</text>
+      <text x="554" y="24" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#8ce99a">Ice Lake · ~$0.03/hr active</text>
+
+      <!-- 4 Zone tiles -->
+      <!-- Zone A (ready/available) -->
+      <g transform="translate(14, 40)">
+        <rect x="0" y="0" width="126" height="66" rx="5" fill="#181c22" stroke="#5c6673" stroke-width="1.4" />
+        <text x="63" y="20" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#dee2e6">us-central1-a</text>
+        <circle cx="63" cy="39" r="5" fill="#495057" stroke="#868e96" stroke-width="1.2" />
+        <text x="63" y="57" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#adb5bd">ready if needed</text>
+      </g>
+
+      <!-- Zone B (ACTIVE FAILOVER TARGET!) -->
+      <g transform="translate(152, 40)">
+        <rect x="0" y="0" width="126" height="66" rx="5" fill="#132a1a" stroke="#51cf66" stroke-width="2.2" />
+        <text x="63" y="19" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#b2f2bb">us-central1-b</text>
+        <g transform="translate(36, 40) scale(0.46)" fill="url(#factorio-orange)">
+          <use href="#gear" />
+        </g>
+        <text x="54" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#51cf66">ACTIVE</text>
+        <text x="54" y="51" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.2" fill="#d3f9d8">Hop 1 target</text>
+      </g>
+
+      <!-- Zone C (STOCKOUT / PREEMPTED!) -->
+      <g transform="translate(290, 40)">
+        <rect x="0" y="0" width="126" height="66" rx="5" fill="#2a1412" stroke="#fa5252" stroke-width="1.8" stroke-dasharray="5 3" />
+        <rect x="2" y="2" width="122" height="62" rx="4" fill="url(#hazard-red)" />
+        <text x="63" y="20" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffa8a8">us-central1-c</text>
+        <text x="63" y="39" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#ff6b6b">✕ STOCKOUT</text>
+        <text x="63" y="55" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.2" fill="#ffc9c9">preempted node</text>
+      </g>
+
+      <!-- Zone F (ready/available) -->
+      <g transform="translate(428, 40)">
+        <rect x="0" y="0" width="126" height="66" rx="5" fill="#181c22" stroke="#5c6673" stroke-width="1.4" />
+        <text x="63" y="20" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#dee2e6">us-central1-f</text>
+        <circle cx="63" cy="39" r="5" fill="#495057" stroke="#868e96" stroke-width="1.2" />
+        <text x="63" y="57" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#adb5bd">ready if needed</text>
+      </g>
+
+      <!-- Curved green arc jumping from Zone C -> Zone B inside P1 -->
+      <path d="M 353 40 C 330 22, 240 22, 218 40" fill="none" stroke="#51cf66" stroke-width="2.4" marker-end="url(#arrow-green)" filter="url(#glow-green)" />
+    </g>
+
+    <!-- Fallback Arrow P1 -> P2 -->
+    <g transform="translate(300, 156)">
+      <line x1="0" y1="0" x2="0" y2="21" stroke="#f59f00" stroke-width="2.5" marker-end="url(#arrow-amber)" />
+      <text x="14" y="15" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#ffd43b">if all 4 zones lack n2-standard-2 Spot</text>
+    </g>
+
+    <!-- ============ PRIORITY 2 (BACKUP SPOT) ============ -->
+    <g transform="translate(16, 181)">
+      <rect x="0" y="0" width="568" height="48" rx="7" fill="url(#panel-steel)" stroke="#f59f00" stroke-width="1.8" />
+      <rect x="12" y="14" width="88" height="20" rx="4" fill="#42300e" stroke="#f59f00" stroke-width="1.2" />
+      <text x="56" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#ffe066">PRIORITY 2</text>
+      <text x="112" y="29" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#f9e6d2">Spot · n2-standard-4</text>
+      <text x="554" y="29" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#ffe066">Ice Lake · any zone (a / b / c / f)</text>
+    </g>
+
+    <!-- Fallback Arrow P2 -> P3 -->
+    <g transform="translate(300, 231)">
+      <line x1="0" y1="0" x2="0" y2="21" stroke="#f59f00" stroke-width="2.5" marker-end="url(#arrow-amber)" />
+      <text x="14" y="15" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#ffd43b">if Spot is dry region-wide</text>
+    </g>
+
+    <!-- ============ PRIORITY 3 (ON-DEMAND FALLBACK) ============ -->
+    <g transform="translate(16, 256)">
+      <rect x="0" y="0" width="568" height="52" rx="7" fill="url(#panel-steel)" stroke="#74c0fc" stroke-width="1.8" />
+      <rect x="12" y="16" width="88" height="20" rx="4" fill="#172c45" stroke="#74c0fc" stroke-width="1.2" />
+      <text x="56" y="30" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#a5d8ff">PRIORITY 3</text>
+      <text x="112" y="31" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#f9e6d2">On-Demand · n2-standard-2</text>
+      <text x="554" y="31" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#a5d8ff">Ice Lake · game-night safety net</text>
+    </g>
+  </g>
+
+  <!-- ACTIVE MIGRATION RETURN ARROW ON RIGHT SIDE -->
+  <g id="active-migration">
+    <path d="M 918 348 L 966 348 C 986 348, 996 338, 996 318 L 996 184 C 996 164, 986 154, 966 154 L 924 154"
+          fill="none" stroke="#ff922b" stroke-width="3.2" stroke-dasharray="8 5" marker-end="url(#arrow-amber)" filter="url(#glow-amber)" />
+    <path d="M 918 272 L 996 272" fill="none" stroke="#ff922b" stroke-width="2.2" stroke-dasharray="6 4" />
+    <!-- Vertical pill badge -->
+    <g transform="translate(946, 200)" filter="url(#shadow)">
+      <rect x="0" y="0" width="124" height="84" rx="6" fill="#2c1d0f" stroke="#ff922b" stroke-width="1.8" />
+      <text x="62" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#ffa94d">ACTIVE</text>
+      <text x="62" y="35" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#ffa94d">MIGRATION</text>
+      <line x1="14" y1="44" x2="110" y2="44" stroke="#6e4b26" stroke-width="1" />
+      <text x="62" y="59" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.6" fill="#f9e6d2">moves back up to P1</text>
+      <text x="62" y="72" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.6" fill="#f9e6d2">when Spot returns</text>
+    </g>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- CHECKPOINT/RESTORE VERTICAL ARROWS TO GCS                           -->
+  <!-- =================================================================== -->
+  <g id="gcs-arrows">
+    <!-- Zone B restore arrow (green up) + pill cleanly left of arrow -->
+    <line x1="538" y1="435" x2="538" y2="401" stroke="#51cf66" stroke-width="2.6" stroke-dasharray="5 3" marker-end="url(#arrow-green)" />
+    <rect x="342" y="405" width="184" height="22" rx="4" fill="#132a1a" stroke="#51cf66" stroke-width="1.2" />
+    <text x="434" y="420" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.9" font-weight="700" fill="#8ce99a">▲ memory restore (GCS snapshot)</text>
+
+    <!-- Zone C checkpoint arrow (amber down) + pill cleanly right of arrow -->
+    <line x1="670" y1="395" x2="670" y2="430" stroke="#f59f00" stroke-width="2.6" stroke-dasharray="5 3" marker-end="url(#arrow-amber)" />
+    <rect x="684" y="405" width="234" height="22" rx="4" fill="#32230d" stroke="#f59f00" stroke-width="1.2" />
+    <text x="801" y="420" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#ffe066">▼ local evac (914ms, async GCS)</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- BOTTOM: REGIONAL CLOUD STORAGE (GCS STEEL CHESTS)                   -->
+  <!-- =================================================================== -->
+  <g transform="translate(316, 448)" filter="url(#shadow)">
+    <rect x="0" y="0" width="600" height="92" rx="9" fill="#1c222b" stroke="#858e99" stroke-width="2" />
+    <!-- Label header pill -->
+    <rect x="16" y="-12" width="388" height="24" rx="4" fill="#2c333f" stroke="#a5b1c2" stroke-width="1.4" />
+    <text x="210" y="4" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#f9e6d2">REGIONAL CLOUD STORAGE · gs://&lt;bucket&gt; (us-central1)</text>
+
+    <!-- Two small Factorio steel chests -->
+    <g transform="translate(26, 20) scale(0.92)">
+      <use href="#steel-chest" />
+    </g>
+    <g transform="translate(106, 20) scale(0.92)">
+      <use href="#steel-chest" />
+    </g>
+
+    <text x="196" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#f9e6d2">Stateless Workers · Zero Zonal PVC Lock-In</text>
+    <text x="196" y="61" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#d4b896">zstd memory snapshots (SNAPSHOT_FIDELITY_MEMORY)</text>
+    <text x="196" y="77" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" fill="#8ce99a">Accessible from ANY zone in us-central1 · Ice Lake CPUID safe</text>
+  </g>
+
+  <!-- Bottom left note comparing against PVC -->
+  <g transform="translate(48, 448)" filter="url(#shadow)">
+    <rect x="0" y="0" width="206" height="92" rx="8" fill="#211610" stroke="#6e563a" stroke-width="1.4" stroke-dasharray="4 3" />
+    <text x="103" y="25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="700" fill="#ffa8a8">BEFORE (zonal RWO PVC)</text>
+    <text x="103" y="45" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.8" fill="#d4b896">Disk pinned to one zone.</text>
+    <text x="103" y="62" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.8" fill="#d4b896">Pod can&apos;t follow Spot capacity</text>
+    <text x="103" y="79" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.8" fill="#d4b896">across us-central1-b/c/f.</text>
+  </g>
+
+  <!-- Footer legend strip -->
+  <g transform="translate(48, 558)">
+    <text x="0" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#b89d7c">
+      LEGEND:   Orange Gear / Green Tile = Active Spot Worker (us-central1-b)   ·   ✕ Red Hatch = Preempted Zone   ·   Steel Chest = zstd Snapshot in Regional GCS
+    </text>
+  </g>
+</svg>

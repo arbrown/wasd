@@ -20,7 +20,7 @@
 
   <div class="post-summary">
     {{ if .Summary }}
-      {{ .Summary | truncate 240 }}
+      {{ .Summary | plainify | truncate 240 }}
     {{ else }}
       {{ .Plain | truncate 240 }}
     {{ end }}

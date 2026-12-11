@@ -1,0 +1,383 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">The Factory Must Keep Moving — Multi-Zone Factorio Hero Illustration</title>
+  <desc id="hero-desc">Playful Factorio-themed comic illustration showing the cheerful green Agent Substrate octopus mascot wearing a yellow hard hat riding a yellow transport belt across a chasm from a powering-down us-central1-c platform to a bright glowing us-central1-b platform, clutching a steel chest with glowing red automation science packs.</desc>
+
+  <defs>
+    <!-- Dusk industrial gradient matching wasd.drewbrown.me -->
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#191009" />
+      <stop offset="50%" stop-color="#2e1b0a" />
+      <stop offset="100%" stop-color="#1c1106" />
+    </linearGradient>
+
+    <radialGradient id="zone-c-glow" cx="18%" cy="56%" r="32%">
+      <stop offset="0%" stop-color="#ff4d4f" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#ff4d4f" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="zone-b-glow" cx="84%" cy="52%" r="36%">
+      <stop offset="0%" stop-color="#51cf66" stop-opacity="0.24" />
+      <stop offset="45%" stop-color="#e67700" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#e67700" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="center-glow" cx="50%" cy="46%" r="32%">
+      <stop offset="0%" stop-color="#f59f00" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#f59f00" stop-opacity="0" />
+    </radialGradient>
+
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#613600" stroke-width="0.9" opacity="0.32" />
+    </pattern>
+
+    <pattern id="hazard" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="11" height="22" fill="#e6a817" />
+      <rect x="11" width="11" height="22" fill="#1d1814" />
+    </pattern>
+
+    <pattern id="hazard-dim" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="11" height="22" fill="#9c4221" />
+      <rect x="11" width="11" height="22" fill="#1b1412" />
+    </pattern>
+
+    <linearGradient id="steel-deck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#545e6c" />
+      <stop offset="50%" stop-color="#373e48" />
+      <stop offset="100%" stop-color="#1e2229" />
+    </linearGradient>
+
+    <linearGradient id="steel-deck-dim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3f3636" />
+      <stop offset="100%" stop-color="#1c1616" />
+    </linearGradient>
+
+    <linearGradient id="octo-grad" x1="0.2" y1="0.05" x2="0.85" y2="0.95">
+      <stop offset="0%" stop-color="#69db7c" />
+      <stop offset="55%" stop-color="#40c057" />
+      <stop offset="100%" stop-color="#2b8a3e" />
+    </linearGradient>
+
+    <linearGradient id="helmet-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe066" />
+      <stop offset="55%" stop-color="#f59f00" />
+      <stop offset="100%" stop-color="#c97200" />
+    </linearGradient>
+
+    <linearGradient id="inserter-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fcc419" />
+      <stop offset="100%" stop-color="#d96b00" />
+    </linearGradient>
+
+    <linearGradient id="red-potion" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff8787" />
+      <stop offset="55%" stop-color="#f03e3e" />
+      <stop offset="100%" stop-color="#a61e1e" />
+    </linearGradient>
+
+    <linearGradient id="chest-lid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b95a3" />
+      <stop offset="40%" stop-color="#e9eff7" />
+      <stop offset="100%" stop-color="#5c6470" />
+    </linearGradient>
+
+    <linearGradient id="cloud-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38495c" />
+      <stop offset="100%" stop-color="#202a36" />
+    </linearGradient>
+
+    <filter id="shadow" x="-15%" y="-15%" width="135%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="b" />
+      <feOffset in="b" dx="0" dy="6" result="o" />
+      <feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.55" /></feComponentTransfer>
+      <feMerge><feMergeNode in="s" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+
+    <filter id="glow-red" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="8" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+
+    <filter id="glow-green" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+
+    <!-- Reusable chunky gear -->
+    <g id="gear">
+      <path d="M -8,-46 L 8,-46 L 11,-34 L 21,-30 L 30,-37 L 39,-28 L 32,-19 L 36,-9 L 47,-6 L 47,8 L 36,11 L 32,21 L 39,30 L 30,39 L 21,32 L 11,36 L 8,47 L -8,47 L -11,36 L -21,32 L -30,39 L -39,30 L -32,21 L -36,11 L -47,8 L -47,-6 L -36,-9 L -32,-19 L -39,-28 L -30,-37 L -21,-30 L -11,-34 Z"
+            stroke="#15120f" stroke-width="3.2" stroke-linejoin="round" />
+      <circle cx="0" cy="0" r="24" fill="none" stroke="#15120f" stroke-width="3" opacity="0.5" />
+      <circle cx="0" cy="0" r="12" fill="#1e1812" stroke="#15120f" stroke-width="3" />
+    </g>
+
+    <!-- Belt chevron pointing right -->
+    <g id="belt-chev">
+      <polygon points="0,8 22,8 36,24 22,40 0,40 14,24" fill="#ffd43b" stroke="#2c2000" stroke-width="2.2" stroke-linejoin="round" />
+      <polygon points="4,11 19,11 31,24 26,24 16,14 4,14" fill="#fff3bf" opacity="0.7" />
+    </g>
+
+    <!-- Red science flask (automation science pack) -->
+    <g id="science-flask">
+      <path d="M -7,-28 L 7,-28 L 7,-17 L 19,6 C 21,11 18,16 12,16 L -12,16 C -18,16 -21,11 -19,6 L -7,-17 Z"
+            fill="#d0ebff" fill-opacity="0.28" stroke="#111" stroke-width="3" stroke-linejoin="round" />
+      <path d="M -10,-6 L 10,-6 L 17,7 C 19,11 16,14 11,14 L -11,14 C -16,14 -19,11 -17,7 Z"
+            fill="url(#red-potion)" />
+      <ellipse cx="-6" cy="4" rx="3" ry="6" fill="#ffc9c9" opacity="0.6" transform="rotate(-18 -6 4)" />
+      <rect x="-10" y="-33" width="20" height="7" rx="2.5" fill="#9ca3af" stroke="#111" stroke-width="2.5" />
+      <circle cx="4" cy="2" r="2.2" fill="#ffe3e3" opacity="0.85" />
+      <circle cx="-3" cy="9" r="1.8" fill="#ffe3e3" opacity="0.85" />
+    </g>
+  </defs>
+
+  <!-- Background sky + subtle drafting grid + glows -->
+  <rect width="1200" height="600" fill="url(#sky)" />
+  <rect width="1200" height="600" fill="url(#grid)" />
+  <rect width="1200" height="600" fill="url(#zone-c-glow)" />
+  <rect width="1200" height="600" fill="url(#zone-b-glow)" />
+  <rect width="1200" height="600" fill="url(#center-glow)" />
+
+  <!-- Subtle distant mountains / factory silhouettes -->
+  <path d="M 0,460 L 90,410 L 140,425 L 220,380 L 290,460 Z" fill="#140c06" opacity="0.6" />
+  <path d="M 920,460 L 1010,365 L 1080,395 L 1140,340 L 1200,410 L 1200,460 Z" fill="#140c06" opacity="0.6" />
+  <!-- Background decorative rotating gears (faint) -->
+  <g transform="translate(1040, 290) scale(1.6)" fill="#4d3216" opacity="0.32"><use href="#gear" /></g>
+  <g transform="translate(950, 215) scale(0.95) rotate(18)" fill="#5c3b1a" opacity="0.28"><use href="#gear" /></g>
+  <g transform="translate(150, 300) scale(1.25) rotate(12)" fill="#3b231d" opacity="0.28"><use href="#gear" /></g>
+
+  <!-- Overhead subtle Cloud Storage cloud icon bridging the two platforms -->
+  <g transform="translate(600, 90) scale(0.88)" filter="url(#shadow)">
+    <!-- Dashed golden arcs connecting cloud to both platforms -->
+    <path d="M -95,18 Q -300,32 -435,205" fill="none" stroke="#f59f00" stroke-width="3.4" stroke-dasharray="10 8" opacity="0.55" />
+    <path d="M 95,18 Q 300,32 435,205" fill="none" stroke="#51cf66" stroke-width="3.4" stroke-dasharray="10 8" opacity="0.65" />
+    <!-- Crisp stylized industrial cloud -->
+    <path d="M -90,30 L 90,30 C 115,30 130,14 130,-4 C 130,-22 115,-36 96,-37 C 90,-62 66,-76 40,-72 C 26,-84 4,-86 -14,-74 C -36,-82 -62,-68 -68,-44 C -94,-42 -114,-24 -114,-2 C -114,18 -102,30 -90,30 Z"
+          fill="url(#cloud-grad)" stroke="#74c0fc" stroke-width="3" />
+    <text x="0" y="-12" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="800" fill="#d0ebff" letter-spacing="0.06em">CLOUD STORAGE</text>
+    <text x="0" y="10" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#74c0fc">us-central1 · zstd snapshots</text>
+  </g>
+
+  <!-- Chasm bottom depth shadow -->
+  <rect x="0" y="512" width="1200" height="88" fill="#0d0703" opacity="0.72" />
+
+  <!-- =================================================================== -->
+  <!-- LEFT PLATFORM: ZONE C (POWERING DOWN / PREEMPTING)                  -->
+  <!-- =================================================================== -->
+  <g id="zone-c" filter="url(#shadow)">
+    <!-- Steel support pylons -->
+    <rect x="46" y="425" width="44" height="175" fill="#1e1717" stroke="#0d0909" stroke-width="3" />
+    <rect x="210" y="425" width="44" height="175" fill="#1e1717" stroke="#0d0909" stroke-width="3" />
+    <line x1="90" y1="450" x2="210" y2="555" stroke="#2d2020" stroke-width="10" />
+    <line x1="210" y1="450" x2="90" y2="555" stroke="#2d2020" stroke-width="10" />
+
+    <!-- Dimmed factory power tower silhouette -->
+    <rect x="46" y="232" width="110" height="145" rx="8" fill="#2c2222" stroke="#120c0c" stroke-width="3.5" />
+    <rect x="64" y="254" width="74" height="44" rx="4" fill="#191111" stroke="#5c2b29" stroke-width="2" />
+    <text x="101" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="800" fill="#ff6b6b">30s!</text>
+    <!-- Red blinking warning beacon -->
+    <rect x="91" y="206" width="20" height="26" rx="4" fill="#522" stroke="#111" stroke-width="2.5" />
+    <circle cx="101" cy="202" r="14" fill="#ff4d4f" filter="url(#glow-red)" stroke="#111" stroke-width="2.5" />
+    <!-- Small comic spark lines -->
+    <g stroke="#ffd43b" stroke-width="3" stroke-linecap="round">
+      <line x1="74" y1="184" x2="62" y2="173" />
+      <line x1="101" y1="176" x2="101" y2="162" />
+      <line x1="128" y1="184" x2="140" y2="173" />
+    </g>
+    <!-- Faint gray puff clouds (shutting down) -->
+    <g fill="#6c757d" opacity="0.45">
+      <circle cx="155" cy="212" r="16" />
+      <circle cx="176" cy="194" r="22" />
+      <circle cx="195" cy="175" r="14" />
+    </g>
+
+    <!-- Tilted slight left platform deck -->
+    <rect x="-10" y="370" width="318" height="62" rx="8" fill="url(#steel-deck-dim)" stroke="#111" stroke-width="3.5" />
+    <rect x="2" y="374" width="302" height="16" rx="3" fill="url(#hazard-dim)" />
+    <!-- Zone C Stencil Sign -->
+    <rect x="44" y="400" width="218" height="44" rx="6" fill="#231212" stroke="#fa5252" stroke-width="2.5" />
+    <circle cx="67" cy="422" r="6" fill="#fa5252" />
+    <text x="163" y="428" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="800" fill="#ffa8a8" letter-spacing="0.06em">us-central1-c</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- RIGHT PLATFORM: ZONE B (GLOWING READY TO CATCH!)                    -->
+  <!-- =================================================================== -->
+  <g id="zone-b" filter="url(#shadow)">
+    <!-- Support pylons -->
+    <rect x="944" y="425" width="44" height="175" fill="#242930" stroke="#0e1114" stroke-width="3" />
+    <rect x="1108" y="425" width="44" height="175" fill="#242930" stroke="#0e1114" stroke-width="3" />
+    <line x1="988" y1="450" x2="1108" y2="555" stroke="#363d47" stroke-width="10" />
+    <line x1="1108" y1="450" x2="988" y2="555" stroke="#363d47" stroke-width="10" />
+
+    <!-- Glowing active assembler tower -->
+    <rect x="1038" y="218" width="132" height="156" rx="10" fill="#2b333e" stroke="#111" stroke-width="3.5" />
+    <rect x="1056" y="242" width="96" height="72" rx="6" fill="#141c24" stroke="#51cf66" stroke-width="2.2" />
+    <g transform="translate(1094, 276) scale(0.55)" fill="#ffa94d"><use href="#gear" /></g>
+    <g transform="translate(1126, 286) scale(0.36) rotate(22)" fill="#ced4da"><use href="#gear" /></g>
+    <!-- Green beacon -->
+    <rect x="1093" y="192" width="22" height="26" rx="4" fill="#1d4428" stroke="#111" stroke-width="2.5" />
+    <circle cx="1104" cy="188" r="14" fill="#51cf66" filter="url(#glow-green)" stroke="#111" stroke-width="2.5" />
+
+    <!-- Sturdy Factorio Yellow Inserter arm eagerly reaching toward the belt -->
+    <g transform="translate(966, 360)">
+      <!-- Base -->
+      <path d="M -42,10 L -20,-12 L 20,-12 L 42,10 Z" fill="url(#inserter-grad)" stroke="#111" stroke-width="3" stroke-linejoin="round" />
+      <circle cx="0" cy="-14" r="16" fill="#3a2810" stroke="#111" stroke-width="3" />
+      <!-- Lower arm angled up-left -->
+      <g transform="rotate(-38)">
+        <rect x="-8" y="-88" width="16" height="84" rx="5" fill="url(#inserter-grad)" stroke="#111" stroke-width="3" />
+        <circle cx="0" cy="-84" r="10" fill="#868e96" stroke="#111" stroke-width="2.5" />
+      </g>
+      <!-- Upper arm reaching left towards the octopus -->
+      <g transform="translate(-52, -67) rotate(-84)">
+        <rect x="-7" y="-70" width="14" height="72" rx="4" fill="url(#inserter-grad)" stroke="#111" stroke-width="3" />
+        <!-- Open claw jaws -->
+        <path d="M -18,-66 L -18,-92 L -7,-98 L -7,-74 Z" fill="#adb5bd" stroke="#111" stroke-width="2.5" />
+        <path d="M 18,-66 L 18,-92 L 7,-98 L 7,-74 Z" fill="#adb5bd" stroke="#111" stroke-width="2.5" />
+      </g>
+    </g>
+
+    <!-- Main steel platform deck -->
+    <rect x="892" y="370" width="318" height="62" rx="8" fill="url(#steel-deck)" stroke="#111" stroke-width="3.5" />
+    <rect x="896" y="374" width="302" height="16" rx="3" fill="url(#hazard)" />
+    <!-- Zone B Stencil Sign -->
+    <rect x="938" y="400" width="218" height="44" rx="6" fill="#122719" stroke="#51cf66" stroke-width="2.5" />
+    <circle cx="961" cy="422" r="6" fill="#51cf66" filter="url(#glow-green)" />
+    <text x="1057" y="428" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="800" fill="#b2f2bb" letter-spacing="0.06em">us-central1-b</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- CENTER YELLOW TRANSPORT BELT BRIDGE SPANNING THE CHASM              -->
+  <!-- =================================================================== -->
+  <g id="belt-bridge" transform="translate(278, 368)" filter="url(#shadow)">
+    <!-- Under-truss steel beams -->
+    <rect x="0" y="48" width="644" height="12" fill="#2c3035" stroke="#111" stroke-width="2.5" />
+    <path d="M 10,60 L 62,48 L 114,60 L 166,48 L 218,60 L 270,48 L 322,60 L 374,48 L 426,60 L 478,48 L 530,60 L 582,48 L 634,60"
+          fill="none" stroke="#495057" stroke-width="4" />
+
+    <!-- Main dark conveyor frame -->
+    <rect x="0" y="0" width="644" height="48" rx="4" fill="#24272c" stroke="#111" stroke-width="3" />
+    <!-- Top & bottom shiny steel belt rails -->
+    <rect x="0" y="0" width="644" height="7.5" fill="#9ca5b0" stroke="#111" stroke-width="2" />
+    <rect x="0" y="40.5" width="644" height="7.5" fill="#9ca5b0" stroke="#111" stroke-width="2" />
+    <!-- Motion yellow chevrons pointing RIGHT -->
+    <use href="#belt-chev" x="18" y="0" />
+    <use href="#belt-chev" x="68" y="0" />
+    <use href="#belt-chev" x="118" y="0" />
+    <use href="#belt-chev" x="168" y="0" />
+    <use href="#belt-chev" x="218" y="0" />
+    <use href="#belt-chev" x="268" y="0" />
+    <use href="#belt-chev" x="318" y="0" />
+    <use href="#belt-chev" x="368" y="0" />
+    <use href="#belt-chev" x="418" y="0" />
+    <use href="#belt-chev" x="468" y="0" />
+    <use href="#belt-chev" x="518" y="0" />
+    <use href="#belt-chev" x="568" y="0" />
+  </g>
+
+  <!-- Subtle speed lines zooming behind the cart -->
+  <g stroke="#ffe066" stroke-width="3.5" stroke-linecap="round" opacity="0.65">
+    <line x1="365" y1="242" x2="425" y2="242" />
+    <line x1="330" y1="278" x2="405" y2="278" />
+    <line x1="352" y1="316" x2="418" y2="316" />
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- STAR OF THE SHOW: CUTE GREEN AGENT SUBSTRATE OCTOPUS WITH HARD HAT  -->
+  <!-- RIDING THE BELT CARRYING A STEEL CHEST FULL OF SCIENCE PACKS!       -->
+  <!-- =================================================================== -->
+  <g id="mascot" transform="translate(555, 298) scale(0.95)" filter="url(#shadow)">
+    <!-- Back tentacles gripping conveyor -->
+    <path d="M -85,35 C -125,45 -130,82 -92,84 C -62,86 -52,65 -38,60"
+          fill="#2b8a3e" stroke="#111" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M -40,48 C -58,78 -48,95 -20,86 C -2,80 4,62 6,54"
+          fill="#37b24d" stroke="#111" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 30,52 C 42,84 22,94 6,84 C -8,74 -6,58 0,48"
+          fill="#2b8a3e" stroke="#111" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Main round octopus body/head (matching factorio-substrate.png look!) -->
+    <path d="M -98,10 C -106,-68 -55,-118 0,-118 C 58,-118 106,-68 98,10 C 94,46 66,68 0,68 C -66,68 -94,46 -98,10 Z"
+          fill="url(#octo-grad)" stroke="#111" stroke-width="7" stroke-linejoin="round" />
+
+    <!-- Polka spots (exact callout to factorio-substrate.png) -->
+    <ellipse cx="-52" cy="-58" rx="18" ry="12" fill="#8ce99a" opacity="0.55" transform="rotate(-24 -52 -58)" />
+    <circle cx="48" cy="-70" r="14" fill="#2b8a3e" opacity="0.45" />
+    <circle cx="66" cy="-42" r="9" fill="#2b8a3e" opacity="0.45" />
+    <circle cx="30" cy="-90" r="8" fill="#2b8a3e" opacity="0.4" />
+    <!-- Cute cheek blushes -->
+    <ellipse cx="-54" cy="14" rx="15" ry="9" fill="#b2f2bb" opacity="0.42" />
+    <ellipse cx="56" cy="14" rx="15" ry="9" fill="#b2f2bb" opacity="0.42" />
+
+    <!-- Left front waving tentacle (enthusiastic salute / holding balance) -->
+    <path d="M -78,36 C -118,22 -140,-10 -122,-32 C -108,-48 -88,-32 -98,-12 C -102,-2 -84,8 -62,14"
+          fill="url(#octo-grad)" stroke="#111" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Big adorable shiny kawaii eyes (exact cute vibe of factorio-substrate.png) -->
+    <g transform="translate(-32, -8)">
+      <ellipse cx="0" cy="0" rx="17" ry="20" fill="#111" />
+      <circle cx="-5" cy="-7" r="6" fill="#fff" />
+      <circle cx="6" cy="6" r="2.8" fill="#fff" />
+    </g>
+    <g transform="translate(34, -8)">
+      <ellipse cx="0" cy="0" rx="17" ry="20" fill="#111" />
+      <circle cx="-5" cy="-7" r="6" fill="#fff" />
+      <circle cx="6" cy="6" r="2.8" fill="#fff" />
+    </g>
+    <!-- Happy open mouth -->
+    <path d="M -11,4 C -11,22 14,22 14,4 Z" fill="#111" />
+    <path d="M -7,11 C -4,19 9,19 10,11 C 5,8 -3,8 -7,11 Z" fill="#ff85a1" />
+
+    <!-- Tiny cute yellow industrial hard hat perched slightly tilted! -->
+    <g transform="translate(4, -108) rotate(8)">
+      <!-- Dome -->
+      <path d="M -68,14 C -68,-38 -36,-62 0,-62 C 36,-62 68,-38 68,14 Z"
+            fill="url(#helmet-grad)" stroke="#111" stroke-width="5.5" stroke-linejoin="round" />
+      <!-- Center ridge -->
+      <path d="M -14,-61 L 14,-61 L 18,4 L -18,4 Z" fill="#fff3bf" opacity="0.55" stroke="#111" stroke-width="2.5" />
+      <!-- Brim -->
+      <path d="M -82,14 C -82,22 86,24 92,14 C 92,6 70,2 0,2 C -68,2 -82,6 -82,14 Z"
+            fill="#f59f00" stroke="#111" stroke-width="4.5" />
+      <!-- Miniature black/white headlamp icon on helmet -->
+      <rect x="-14" y="-32" width="28" height="18" rx="4" fill="#2b2f36" stroke="#111" stroke-width="2.5" />
+      <circle cx="0" cy="-23" r="6" fill="#fff9db" />
+    </g>
+
+    <!-- =========================================================== -->
+    <!-- FACTORIO STEEL CHEST HELD TO THE RIGHT (stuffed w/ science!)-->
+    <!-- =========================================================== -->
+    <g transform="translate(108, -12)">
+      <!-- Two red automation science flasks poking out of the open chest! -->
+      <g transform="translate(46, -12) rotate(-14)"><use href="#science-flask" /></g>
+      <g transform="translate(76, -8) rotate(12)"><use href="#science-flask" /></g>
+
+      <!-- Steel chest body (crisp chunky comic style) -->
+      <rect x="0" y="0" width="118" height="84" rx="7" fill="#5c6470" stroke="#111" stroke-width="5" />
+      <!-- Corrugated ribs -->
+      <rect x="14" y="14" width="12" height="58" rx="2" fill="url(#chest-lid)" stroke="#1f2329" stroke-width="1.5" />
+      <rect x="34" y="14" width="12" height="58" rx="2" fill="url(#chest-lid)" stroke="#1f2329" stroke-width="1.5" />
+      <rect x="54" y="14" width="12" height="58" rx="2" fill="url(#chest-lid)" stroke="#1f2329" stroke-width="1.5" />
+      <rect x="74" y="14" width="12" height="58" rx="2" fill="url(#chest-lid)" stroke="#1f2329" stroke-width="1.5" />
+      <rect x="94" y="14" width="12" height="58" rx="2" fill="url(#chest-lid)" stroke="#1f2329" stroke-width="1.5" />
+      <!-- Lid rim -->
+      <rect x="-4" y="2" width="126" height="15" rx="3" fill="#b8c2ce" stroke="#111" stroke-width="3.5" />
+      <!-- Brass front latch -->
+      <rect x="44" y="20" width="30" height="20" rx="4" fill="#1e2229" stroke="#111" stroke-width="2.5" />
+      <rect x="49" y="28" width="20" height="8" rx="2" fill="#ffd43b" stroke="#111" stroke-width="2" />
+      <!-- Tiny stenciled "42" science count pill badge -->
+      <rect x="78" y="48" width="36" height="24" rx="5" fill="#1c1108" stroke="#f59f00" stroke-width="2" />
+      <text x="96" y="65" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="900" fill="#ff8787">×42</text>
+    </g>
+
+    <!-- Front cute green tentacle curling affectionately around the chest! -->
+    <path d="M 65,30 C 102,42 135,52 146,24 C 154,6 132,2 126,18 C 122,28 102,16 82,12"
+          fill="url(#octo-grad)" stroke="#111" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Lower tentacle hugging underneath -->
+    <path d="M 68,54 C 95,78 130,86 168,80 C 185,77 190,64 176,60 C 162,56 122,56 96,46"
+          fill="#40c057" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Subtle bottom-center blueprint border tag -->
+  <g transform="translate(600, 540)">
+    <rect x="-195" y="-18" width="390" height="36" rx="18" fill="#1a120a" stroke="#e67700" stroke-width="2" />
+    <text x="0" y="6" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#f9e6d2" letter-spacing="0.06em">GKE COMPUTECLASSES · SPOT FAILOVER</text>
+  </g>
+</svg>

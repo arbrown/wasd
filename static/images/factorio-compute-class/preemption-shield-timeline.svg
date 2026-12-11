@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 490" width="1120" height="490" role="img" aria-labelledby="title desc">
+  <title id="title">30-Second Spot Preemption Shield Timeline and Failover Comparison</title>
+  <desc id="desc">Two-band industrial timeline comparing the 3-second Spot Preemption Shield checkpoint against GCE's 30-second preemption window on top, and Warm Standby (10.5s) versus Cold Cross-Zone Replacement (71.5s) failover duration relative to Factorio's 15-second UDP client timeout below.</desc>
+
+  <defs>
+    <pattern id="bg-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#3c2614" stroke-width="0.9" opacity="0.65" />
+    </pattern>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221409" />
+      <stop offset="100%" stop-color="#170d05" />
+    </linearGradient>
+    <pattern id="hazard-stripes" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="14" fill="#d99b26" />
+      <rect x="7" width="7" height="14" fill="#231f1c" />
+    </pattern>
+    <pattern id="safe-margin-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="12" fill="#1d3b2f" opacity="0.55" />
+      <rect x="6" width="6" height="12" fill="#142921" opacity="0.55" />
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="124%" height="130%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="blur" />
+      <feOffset in="blur" dx="0" dy="3" result="offsetBlur" />
+      <feComponentTransfer in="offsetBlur" result="shadowAlpha">
+        <feFuncA type="linear" slope="0.55" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="shadowAlpha" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="bar-evac" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59f00" />
+      <stop offset="100%" stop-color="#51cf66" />
+    </linearGradient>
+    <linearGradient id="bar-warm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#40c057" />
+      <stop offset="100%" stop-color="#8ce99a" />
+    </linearGradient>
+    <linearGradient id="bar-cold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d96b00" />
+      <stop offset="100%" stop-color="#ffa94d" />
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1120" height="490" fill="url(#bg-grad)" />
+  <rect width="1120" height="490" fill="url(#bg-grid)" />
+
+  <!-- Outer dashed panel -->
+  <rect x="24" y="24" width="1072" height="442" rx="12" fill="#140c05" fill-opacity="0.45" stroke="#d9822b" stroke-width="2" stroke-dasharray="12 6" />
+
+  <!-- Header Plate -->
+  <g transform="translate(48, 8)" filter="url(#shadow)">
+    <rect x="0" y="0" width="465" height="32" rx="5" fill="#281d13" stroke="#d9822b" stroke-width="2" />
+    <rect x="3" y="3" width="12" height="26" rx="2" fill="url(#hazard-stripes)" />
+    <text x="26" y="21" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#f9e6d2" letter-spacing="0.04em">SPOT PREEMPTION SHIELD · TIMING BREAKDOWN</text>
+  </g>
+
+  <g transform="translate(838, 8)" filter="url(#shadow)">
+    <rect x="0" y="0" width="234" height="32" rx="5" fill="#1d281f" stroke="#51cf66" stroke-width="1.6" />
+    <text x="117" y="20.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#8ce99a">Measured run: 2026-11-19</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- BAND 1: THE 30-SECOND GCE PREEMPTION WINDOW (scale: 0..30s -> 920px)-->
+  <!-- x = 100 at t=0s, x = 1020 at t=30s (30.67 px / second)             -->
+  <!-- =================================================================== -->
+  <g id="band-1" transform="translate(0, 62)">
+    <text x="52" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#f9e6d2">1. Simulated Spot Preemption Inside the 30-Second Window</text>
+    <text x="1064" y="18" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#d4b896">Hop 1 actual: 3.0s detect+evac (914ms handler, async upload)</text>
+
+    <!-- Track container -->
+    <rect x="52" y="34" width="1012" height="162" rx="8" fill="#191f28" stroke="#5b6a7e" stroke-width="1.6" filter="url(#shadow)" />
+
+    <!-- Subtle vertical ticks every 5s: track runs x=88 to x=1028 (940px for 30s = 31.33 px/s) -->
+    <!-- t=0: 88, t=3: 182, t=5: 244.6, t=10: 401.3, t=15: 558, t=20: 714.6, t=25: 871.3, t=30: 1028 -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#868e96">
+      <line x1="88" y1="54" x2="88" y2="112" stroke="#495057" stroke-width="1" />
+      <text x="88" y="49" text-anchor="middle" fill="#ffd43b">0s</text>
+
+      <line x1="245" y1="54" x2="245" y2="112" stroke="#343a40" stroke-width="1" stroke-dasharray="3 3" />
+      <text x="245" y="49" text-anchor="middle">5s</text>
+
+      <line x1="401" y1="54" x2="401" y2="112" stroke="#343a40" stroke-width="1" stroke-dasharray="3 3" />
+      <text x="401" y="49" text-anchor="middle">10s</text>
+
+      <line x1="558" y1="54" x2="558" y2="112" stroke="#343a40" stroke-width="1" stroke-dasharray="3 3" />
+      <text x="558" y="49" text-anchor="middle">15s</text>
+
+      <line x1="715" y1="54" x2="715" y2="112" stroke="#343a40" stroke-width="1" stroke-dasharray="3 3" />
+      <text x="715" y="49" text-anchor="middle">20s</text>
+
+      <line x1="871" y1="54" x2="871" y2="112" stroke="#343a40" stroke-width="1" stroke-dasharray="3 3" />
+      <text x="871" y="49" text-anchor="middle">25s</text>
+
+      <line x1="1028" y1="54" x2="1028" y2="112" stroke="#fa5252" stroke-width="2.5" />
+      <text x="1028" y="49" text-anchor="middle" fill="#ff8787" font-weight="700">30s STOP</text>
+    </g>
+
+    <!-- Full bar background -->
+    <rect x="88" y="64" width="940" height="36" rx="4" fill="url(#safe-margin-hatch)" stroke="#2b5c48" stroke-width="1.4" />
+
+    <!-- Active evacuation slice: 0s -> 3.0s = 94px (88 to 182) -->
+    <rect x="88" y="64" width="94" height="36" rx="4" fill="url(#bar-evac)" stroke="#ffe066" stroke-width="1.8" />
+    <text x="135" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#140c05">3.0s</text>
+
+    <!-- Safe margin label centered inside 182..1028 -->
+    <text x="605" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="700" fill="#63e6be">~27s left for atelet background GCS upload &amp; shutdown</text>
+
+    <!-- 4 Step zoom callout row beneath the bar -->
+    <!-- Connector chevron bracket from bar 88..182 to the 4 mini cards -->
+    <line x1="102" y1="100" x2="178" y2="128" stroke="#f59f00" stroke-width="1.2" stroke-dasharray="3 2" />
+    <line x1="130" y1="100" x2="408" y2="128" stroke="#ffd43b" stroke-width="1.2" stroke-dasharray="3 2" />
+    <line x1="158" y1="100" x2="646" y2="128" stroke="#94d82d" stroke-width="1.2" stroke-dasharray="3 2" />
+    <line x1="180" y1="100" x2="890" y2="128" stroke="#51cf66" stroke-width="1.2" stroke-dasharray="3 2" />
+
+    <!-- Card 1 -->
+    <g transform="translate(88, 128)">
+      <rect x="0" y="0" width="214" height="52" rx="5" fill="#2a1f12" stroke="#f59f00" stroke-width="1.3" />
+      <text x="12" y="20" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="700" fill="#ffd43b">1. DETECT (1s poll)</text>
+      <text x="12" y="37" font-family="system-ui, -apple-system, sans-serif" font-size="10.8" fill="#f2d9b2">Gateway spots cordon / notice</text>
+    </g>
+    <!-- Card 2 -->
+    <g transform="translate(318, 128)">
+      <rect x="0" y="0" width="214" height="52" rx="5" fill="#2a1f12" stroke="#ffd43b" stroke-width="1.3" />
+      <text x="12" y="20" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="700" fill="#ffe066">2. SURGE (evac start)</text>
+      <text x="12" y="37" font-family="system-ui, -apple-system, sans-serif" font-size="10.8" fill="#f2d9b2">WorkerPool replicas: 1 → 2</text>
+    </g>
+    <!-- Card 3 -->
+    <g transform="translate(548, 128)">
+      <rect x="0" y="0" width="234" height="52" rx="5" fill="#17281e" stroke="#94d82d" stroke-width="1.3" />
+      <text x="12" y="20" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6" font-weight="700" fill="#c0eb75">3. CHECKPOINT TO DISK</text>
+      <text x="12" y="37" font-family="system-ui, -apple-system, sans-serif" font-size="10.2" fill="#d8f5a2">RCON save + local snapshot</text>
+    </g>
+    <!-- Card 4 -->
+    <g transform="translate(798, 128)">
+      <rect x="0" y="0" width="230" height="52" rx="5" fill="#132a1a" stroke="#51cf66" stroke-width="1.3" />
+      <text x="12" y="20" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="700" fill="#8ce99a">4. HANDOFF &amp; RESUME</text>
+      <text x="12" y="37" font-family="system-ui, -apple-system, sans-serif" font-size="10.8" fill="#d3f9d8">Delete dying pod · queue resume</text>
+    </g>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- BAND 2: PLAYER FAILOVER TIME vs 15s FACTORIO UDP CLIENT TIMEOUT     -->
+  <!-- scale: 0..75s -> x=240 to x=915 (675px -> 9.0 px/s)                 -->
+  <!-- 15s = 240 + 135 = 375                                               -->
+  <!-- 10.5s = 240 + 94.5 = 334.5                                          -->
+  <!-- 71.5s = 240 + 643.5 = 883.5                                         -->
+  <!-- =================================================================== -->
+  <g id="band-2" transform="translate(0, 286)">
+    <text x="52" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#f9e6d2">2. Total Recovery Time vs. Factorio&apos;s 15-Second Client Timeout</text>
+    <text x="1064" y="16" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#d4b896">Same world · 42/42 science packs kept on both hops</text>
+
+    <rect x="52" y="30" width="1012" height="128" rx="8" fill="#191f28" stroke="#5b6a7e" stroke-width="1.6" filter="url(#shadow)" />
+
+    <!-- Axis header ticks (x = 250 at 0s, 8.8 px/s -> 75s = 910) -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" fill="#868e96">
+      <line x1="250" y1="50" x2="250" y2="146" stroke="#495057" stroke-width="1" />
+      <text x="250" y="45" text-anchor="middle">0s</text>
+
+      <text x="382" y="45" text-anchor="middle" fill="#ff8787" font-weight="700">15s timeout</text>
+
+      <line x1="514" y1="50" x2="514" y2="146" stroke="#343a40" stroke-width="1" stroke-dasharray="3 3" />
+      <text x="514" y="45" text-anchor="middle">30s</text>
+
+      <line x1="646" y1="50" x2="646" y2="146" stroke="#343a40" stroke-width="1" stroke-dasharray="3 3" />
+      <text x="646" y="45" text-anchor="middle">45s</text>
+
+      <line x1="778" y1="50" x2="778" y2="146" stroke="#343a40" stroke-width="1" stroke-dasharray="3 3" />
+      <text x="778" y="45" text-anchor="middle">60s</text>
+
+      <line x1="910" y1="50" x2="910" y2="146" stroke="#343a40" stroke-width="1" stroke-dasharray="3 3" />
+      <text x="910" y="45" text-anchor="middle">75s</text>
+    </g>
+
+    <!-- ROW A: Warm Standby (10.5s -> width = 10.5 * 8.8 = 92.4px) -->
+    <text x="70" y="75" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" fill="#b2f2bb">Warm Standby (Hop 2)</text>
+    <text x="70" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#adb5bd">2 workers · standby ready</text>
+    <rect x="250" y="61" width="92" height="28" rx="4" fill="url(#bar-warm)" stroke="#b2f2bb" stroke-width="1.4" />
+    <text x="296" y="79" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0d2614">10.5s</text>
+    <rect x="400" y="63" width="302" height="24" rx="4" fill="#132a1a" stroke="#51cf66" stroke-width="1.1" />
+    <text x="551" y="79" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#8ce99a">UNDER 15s TIMEOUT · 8.0s UDP PROBE</text>
+
+    <!-- ROW B: Cold Replacement (71.5s -> width = 71.5 * 8.8 = 629.2px -> x=879) -->
+    <text x="70" y="121" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" fill="#ffe066">Cold Failover (Hop 1)</text>
+    <text x="70" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#adb5bd">1 worker · zone c → b</text>
+    <rect x="250" y="107" width="629" height="28" rx="4" fill="url(#bar-cold)" stroke="#ffe066" stroke-width="1.4" />
+    <!-- Highlight the tiny 3.0s evac piece on the left of the cold bar -->
+    <rect x="250" y="107" width="26" height="28" rx="4" fill="#51cf66" stroke="#d8f5a2" stroke-width="1" />
+    <text x="630" y="125" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="700" fill="#1c1104">71.5s total (3.0s evac + 67.8s zone c → b probe)</text>
+    <rect x="891" y="109" width="158" height="24" rx="4" fill="#3a240e" stroke="#ffa94d" stroke-width="1.1" />
+    <text x="970" y="125" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#ffd8a8">RECONNECT · 0 LOSS</text>
+
+    <!-- Single crisp 15s dashed marker drawn on top of both tracks -->
+    <line x1="382" y1="50" x2="382" y2="146" stroke="#ff6b6b" stroke-width="2.2" stroke-dasharray="6 4" />
+  </g>
+</svg>
