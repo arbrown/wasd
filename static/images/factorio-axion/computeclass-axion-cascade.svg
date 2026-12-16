@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 620" width="1080" height="620" role="img" aria-labelledby="title desc">
+  <title id="title">GKE ComputeClass 6-Tier Mixed-Architecture Cascade</title>
+  <desc id="desc">Factorio-themed diagram of the 6-tier factorio-substrate-worker ComputeClass cascade falling back from Spot x86 n2-standard-2 and n2-standard-4 (pd-balanced) to Spot Google Axion ARM64 c4a-standard-2 and c4a-standard-4 (hyperdisk-balanced), then On-Demand n2-standard-2 and c4a-standard-2 across us-central1 zones, backed by shared regional Cloud Storage snapshots.</desc>
+
+  <defs>
+    <pattern id="bg-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#3c2614" stroke-width="0.9" opacity="0.65" />
+    </pattern>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221409" />
+      <stop offset="100%" stop-color="#170d05" />
+    </linearGradient>
+    <pattern id="hazard-stripes" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="14" fill="#d99b26" />
+      <rect x="7" width="7" height="14" fill="#231f1c" />
+    </pattern>
+    <linearGradient id="steel-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9aa5b1" />
+      <stop offset="50%" stop-color="#616e7c" />
+      <stop offset="100%" stop-color="#3e4c59" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="124%" height="130%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="blur" />
+      <feOffset in="blur" dx="0" dy="3" result="offsetBlur" />
+      <feComponentTransfer in="offsetBlur" result="shadowAlpha">
+        <feFuncA type="linear" slope="0.55" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="shadowAlpha" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <marker id="arrow-down" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 0 L 5 10 L 9 0 z" fill="#f59f00" />
+    </marker>
+    <marker id="arrow-up-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59f00" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#51cf66" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59f00" />
+    </marker>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1080" height="620" fill="url(#bg-grad)" />
+  <rect width="1080" height="620" fill="url(#bg-grid)" />
+
+  <!-- Outer dashed Factorio blueprint border -->
+  <rect x="22" y="24" width="1036" height="574" rx="12" fill="#140c05" fill-opacity="0.45" stroke="#d9822b" stroke-width="2" stroke-dasharray="12 6" />
+
+  <!-- Header Plate -->
+  <g transform="translate(46, 8)" filter="url(#shadow)">
+    <rect x="0" y="0" width="448" height="32" rx="5" fill="#281d13" stroke="#d9822b" stroke-width="2" />
+    <rect x="3" y="3" width="12" height="26" rx="2" fill="url(#hazard-stripes)" />
+    <text x="26" y="21" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#f9e6d2" letter-spacing="0.04em">COMPUTECLASS · 6-TIER MIXED-ARCH CASCADE</text>
+  </g>
+
+  <!-- Top-Right Zone Pill -->
+  <g transform="translate(658, 8)" filter="url(#shadow)">
+    <rect x="0" y="0" width="376" height="32" rx="5" fill="#18242e" stroke="#4dabf7" stroke-width="1.6" />
+    <circle cx="18" cy="16" r="4.5" fill="#51cf66" />
+    <text x="32" y="20.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#d0ebff">us-central1-a/b/c/f · locationPolicy: ANY</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- MAIN COMPUTECLASS CONTAINER                                         -->
+  <!-- =================================================================== -->
+  <g id="computeclass-box" filter="url(#shadow)">
+    <rect x="48" y="56" width="768" height="432" rx="10" fill="#171d26" stroke="#5b6a7e" stroke-width="2" />
+    <text x="68" y="81" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#f9e6d2">factorio-substrate-worker</text>
+    <text x="796" y="81" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#9fb3c8">nodePoolAutoCreation: true</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- 6 PRIORITY TIERS (y=96..466, height=48, gap=14 -> step=62)          -->
+  <!-- =================================================================== -->
+
+  <!-- P1: Spot n2-standard-2 (x86) -->
+  <g transform="translate(68, 96)">
+    <rect x="0" y="0" width="728" height="48" rx="6" fill="#231c12" stroke="#f59f00" stroke-width="2" />
+    <rect x="10" y="11" width="38" height="26" rx="4" fill="#3a2810" stroke="#f59f00" stroke-width="1.3" />
+    <text x="29" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#ffd43b">P1</text>
+    <rect x="56" y="11" width="60" height="26" rx="4" fill="#172d1f" stroke="#51cf66" stroke-width="1.2" />
+    <text x="86" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#8ce99a">SPOT</text>
+    <text x="132" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#f9e6d2">n2-standard-2</text>
+    <rect x="336" y="11" width="128" height="26" rx="4" fill="#2c2215" stroke="#d9822b" stroke-width="1.1" />
+    <text x="400" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffc078">x86 · Ice Lake</text>
+    <text x="712" y="28" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#adb5bd">pd-balanced (50G)</text>
+  </g>
+  <path d="M 432 144 L 432 158" stroke="#f59f00" stroke-width="2" />
+  <polygon points="427,153 437,153 432,160" fill="#f59f00" />
+
+  <!-- P2: Spot n2-standard-4 (x86) -->
+  <g transform="translate(68, 160)">
+    <rect x="0" y="0" width="728" height="48" rx="6" fill="#231c12" stroke="#d9822b" stroke-width="1.8" />
+    <rect x="10" y="11" width="38" height="26" rx="4" fill="#3a2810" stroke="#d9822b" stroke-width="1.3" />
+    <text x="29" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#ffd43b">P2</text>
+    <rect x="56" y="11" width="60" height="26" rx="4" fill="#172d1f" stroke="#51cf66" stroke-width="1.2" />
+    <text x="86" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#8ce99a">SPOT</text>
+    <text x="132" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#f9e6d2">n2-standard-4</text>
+    <rect x="336" y="11" width="128" height="26" rx="4" fill="#2c2215" stroke="#d9822b" stroke-width="1.1" />
+    <text x="400" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffc078">x86 · Ice Lake</text>
+    <text x="712" y="28" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#adb5bd">pd-balanced (50G)</text>
+  </g>
+  <path d="M 432 208 L 432 222" stroke="#20c997" stroke-width="2" />
+  <polygon points="427,217 437,217 432,224" fill="#20c997" />
+
+  <!-- P3: Spot c4a-standard-2 (Axion ARM64) -->
+  <g transform="translate(68, 224)">
+    <rect x="0" y="0" width="728" height="48" rx="6" fill="#0f2523" stroke="#20c997" stroke-width="2.2" />
+    <rect x="10" y="11" width="38" height="26" rx="4" fill="#113834" stroke="#20c997" stroke-width="1.3" />
+    <text x="29" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#63e6be">P3</text>
+    <rect x="56" y="11" width="60" height="26" rx="4" fill="#172d1f" stroke="#51cf66" stroke-width="1.2" />
+    <text x="86" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#8ce99a">SPOT</text>
+    <text x="132" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#e6fcf5">c4a-standard-2</text>
+    <rect x="336" y="11" width="128" height="26" rx="4" fill="#0d3330" stroke="#20c997" stroke-width="1.2" />
+    <text x="400" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#63e6be">Axion · ARM64</text>
+    <text x="712" y="28" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#96f2d7">hyperdisk-balanced</text>
+  </g>
+  <path d="M 432 272 L 432 286" stroke="#20c997" stroke-width="2" />
+  <polygon points="427,281 437,281 432,288" fill="#20c997" />
+
+  <!-- P4: Spot c4a-standard-4 (Axion ARM64) -->
+  <g transform="translate(68, 288)">
+    <rect x="0" y="0" width="728" height="48" rx="6" fill="#0f2523" stroke="#12b886" stroke-width="1.8" />
+    <rect x="10" y="11" width="38" height="26" rx="4" fill="#113834" stroke="#12b886" stroke-width="1.3" />
+    <text x="29" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#63e6be">P4</text>
+    <rect x="56" y="11" width="60" height="26" rx="4" fill="#172d1f" stroke="#51cf66" stroke-width="1.2" />
+    <text x="86" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#8ce99a">SPOT</text>
+    <text x="132" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#e6fcf5">c4a-standard-4</text>
+    <rect x="336" y="11" width="128" height="26" rx="4" fill="#0d3330" stroke="#20c997" stroke-width="1.2" />
+    <text x="400" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#63e6be">Axion · ARM64</text>
+    <text x="712" y="28" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#96f2d7">hyperdisk-balanced</text>
+  </g>
+  <path d="M 432 336 L 432 350" stroke="#4dabf7" stroke-width="2" />
+  <polygon points="427,345 437,345 432,352" fill="#4dabf7" />
+
+  <!-- P5: On-Demand n2-standard-2 (x86) -->
+  <g transform="translate(68, 352)">
+    <rect x="0" y="0" width="728" height="48" rx="6" fill="#182230" stroke="#4dabf7" stroke-width="1.6" />
+    <rect x="10" y="11" width="38" height="26" rx="4" fill="#1e3148" stroke="#4dabf7" stroke-width="1.2" />
+    <text x="29" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#a5d8ff">P5</text>
+    <rect x="56" y="11" width="84" height="26" rx="4" fill="#1e2d40" stroke="#74c0fc" stroke-width="1.1" />
+    <text x="98" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#a5d8ff">ON-DEMAND</text>
+    <text x="154" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#f9e6d2">n2-standard-2</text>
+    <rect x="336" y="11" width="128" height="26" rx="4" fill="#2c2215" stroke="#d9822b" stroke-width="1.1" />
+    <text x="400" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffc078">x86 · Ice Lake</text>
+    <text x="712" y="28" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#adb5bd">pd-balanced (50G)</text>
+  </g>
+  <path d="M 432 400 L 432 414" stroke="#4dabf7" stroke-width="2" />
+  <polygon points="427,409 437,409 432,416" fill="#4dabf7" />
+
+  <!-- P6: On-Demand c4a-standard-2 (Axion ARM64) -->
+  <g transform="translate(68, 416)">
+    <rect x="0" y="0" width="728" height="48" rx="6" fill="#14262e" stroke="#3bc9db" stroke-width="1.6" />
+    <rect x="10" y="11" width="38" height="26" rx="4" fill="#143742" stroke="#3bc9db" stroke-width="1.2" />
+    <text x="29" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#99e9f2">P6</text>
+    <rect x="56" y="11" width="84" height="26" rx="4" fill="#1e2d40" stroke="#74c0fc" stroke-width="1.1" />
+    <text x="98" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#a5d8ff">ON-DEMAND</text>
+    <text x="154" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#e6fcf5">c4a-standard-2</text>
+    <rect x="336" y="11" width="128" height="26" rx="4" fill="#0d3330" stroke="#20c997" stroke-width="1.2" />
+    <text x="400" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#63e6be">Axion · ARM64</text>
+    <text x="712" y="28" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#96f2d7">hyperdisk-balanced</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- RIGHT SIDEBAR: ACTIVE MIGRATION & AXION-FIRST OPTION                -->
+  <!-- =================================================================== -->
+
+  <!-- Dashed Active Migration loop from P5/P6 back to P1 -->
+  <path d="M 816 410 L 926 410 Q 940 410 940 396 L 940 134 Q 940 120 926 120 L 824 120" fill="none" stroke="#f59f00" stroke-width="2.6" stroke-dasharray="8 5" marker-end="url(#arrow-up-amber)" />
+
+  <!-- Active Migration Card -->
+  <g transform="translate(846, 174)" filter="url(#shadow)">
+    <rect x="0" y="0" width="188" height="92" rx="8" fill="#271c10" stroke="#f59f00" stroke-width="1.8" />
+    <rect x="4" y="4" width="180" height="8" rx="3" fill="url(#hazard-stripes)" />
+    <text x="94" y="34" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#ffd43b">ACTIVE MIGRATION</text>
+    <text x="94" y="56" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#f9e6d2">Moves back to P1</text>
+    <text x="94" y="73" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#d4b896">when Spot returns</text>
+  </g>
+
+  <!-- Axion-first option card -->
+  <g transform="translate(846, 290)" filter="url(#shadow)">
+    <rect x="0" y="0" width="188" height="78" rx="8" fill="#0f2523" stroke="#20c997" stroke-width="1.6" />
+    <text x="94" y="26" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#63e6be">PRIMARY_ARCH=arm64</text>
+    <text x="94" y="47" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#e6fcf5">Flips Axion C4A</text>
+    <text x="94" y="63" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#96f2d7">ahead of x86 (P1)</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- BOTTOM BAR: REGIONAL CLOUD STORAGE (SHARED ACROSS ALL 6 TIERS)      -->
+  <!-- =================================================================== -->
+
+  <!-- Vertical arrows connecting ComputeClass <-> GCS -->
+  <path d="M 350 518 L 350 494" stroke="#51cf66" stroke-width="2.4" marker-end="url(#arrow-green)" />
+  <path d="M 514 488 L 514 512" stroke="#f59f00" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#arrow-amber)" />
+
+  <g transform="translate(48, 518)" filter="url(#shadow)">
+    <rect x="0" y="0" width="986" height="62" rx="8" fill="#191f28" stroke="#6c7a89" stroke-width="1.8" />
+    <!-- Factorio Steel Chest Icons -->
+    <g transform="translate(22, 13)">
+      <rect x="0" y="0" width="38" height="34" rx="3" fill="url(#steel-grad)" stroke="#cfd8dc" stroke-width="1.4" />
+      <line x1="0" y1="12" x2="38" y2="12" stroke="#263238" stroke-width="1.8" />
+      <rect x="8" y="2" width="3.5" height="30" rx="1" fill="#37474f" />
+      <rect x="26.5" y="2" width="3.5" height="30" rx="1" fill="#37474f" />
+      <rect x="15.5" y="9" width="7" height="7" rx="1" fill="#f59f00" stroke="#231f1c" stroke-width="1" />
+    </g>
+    <g transform="translate(70, 13)">
+      <rect x="0" y="0" width="38" height="34" rx="3" fill="url(#steel-grad)" stroke="#cfd8dc" stroke-width="1.4" />
+      <line x1="0" y1="12" x2="38" y2="12" stroke="#263238" stroke-width="1.8" />
+      <rect x="8" y="2" width="3.5" height="30" rx="1" fill="#37474f" />
+      <rect x="26.5" y="2" width="3.5" height="30" rx="1" fill="#37474f" />
+      <rect x="15.5" y="9" width="7" height="7" rx="1" fill="#20c997" stroke="#231f1c" stroke-width="1" />
+    </g>
+
+    <text x="130" y="27" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f9e6d2">REGIONAL CLOUD STORAGE · us-central1</text>
+    <text x="130" y="46" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" fill="#9fb3c8">Stateless x86 &amp; Axion workers share one zstd snapshot bucket (zero zonal PVC lock-in)</text>
+  </g>
+</svg>
