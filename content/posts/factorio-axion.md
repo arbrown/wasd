@@ -1,7 +1,7 @@
 +++
 title = "The Factory Must Adapt: Cross-Architecture x86 to Google Axion Failover on GKE"
-date = 2026-12-16T11:45:00-07:00
-draft = true
+date = 2026-12-16T12:00:00-07:00
+draft = false
 images = ["/images/factorio-axion/factorio-axion.png"]
 categories = ["Projects", "Kubernetes"]
 tags = ["factorio", "gaming", "gke", "gcp", "kubernetes", "compute-classes", "axion", "arm64", "spot-vms", "agent-substrate", "gvisor"]
@@ -86,9 +86,9 @@ spec:
 
 ![Diagram of the 6-tier mixed-architecture x86 and Google Axion ComputeClass cascade](/images/factorio-axion/computeclass-axion-cascade.svg)
 
-Wiring up mixed [Arm workloads on GKE](https://cloud.google.com/kubernetes-engine/docs/concepts/arm-workloads?utm_campaign=CDR_0x145aeba1_default_b592683671&utm_medium=external&utm_source=blog) came with three small gotchas:
+Wiring up mixed [Arm workloads on GKE](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/arm-on-gke?utm_campaign=CDR_0x145aeba1_default_b592683671&utm_medium=external&utm_source=blog) came with three small gotchas:
 
-* **Boot disks:** `c4a` nodes require [`hyperdisk-balanced`](https://cloud.google.com/compute/docs/disks/about-hyperdisk-balanced?utm_campaign=CDR_0x145aeba1_default_b592683671&utm_medium=external&utm_source=blog) instead of `pd-balanced`.
+* **Boot disks:** `c4a` nodes require [`hyperdisk-balanced`](https://docs.cloud.google.com/compute/docs/disks/hyperdisks?utm_campaign=CDR_0x145aeba1_default_b592683671&utm_medium=external&utm_source=blog) instead of `pd-balanced`.
 * **ARM64 taints:** GKE taints ARM64 nodes with `kubernetes.io/arch=arm64:NoSchedule`, so both `WorkerPool/factorio` and the `ds/atelet` DaemonSet need matching tolerations before a pod can land on Axion.
 * **Multi-arch images:** Everything on the worker (`atelet`, `factorio-sidecar`, and friends) now builds as `linux/amd64,linux/arm64` via `.ko.yaml`, and our `ActorTemplate` picks Factorio 2.1's native `arm64` binary when running on `aarch64`.
 
@@ -114,7 +114,7 @@ Here's a live round-trip run (`amd64` → Axion `arm64` → `amd64`) with a real
 
 {{< video src="/downloads/factorio-axion/2026-12-02-factorio-axion-live-failover.mp4" caption="Live round-trip failover of Factorio 2.1 (x86 Intel Ice Lake → Google Axion ARM64 → x86) on pre-warmed Spot nodes with zero lost items or rolled-back ticks." >}}
 
-<!-- TODO: Upload static/downloads/factorio-axion/2026-12-02-factorio-axion-live-failover.mp4 to GCS bucket before publishing -->
+For a repeatable, headless check, `make test-arch-migration` runs the full round-trip and verifies injected chest items and map tags:
 
 | Phase | Transition | Spot Node | Fidelity | Restore | State |
 | :--- | :--- | :--- | :--- | ---: | :--- |
@@ -130,7 +130,7 @@ Here's a live round-trip run (`amd64` → Axion `arm64` → `amd64`) with a real
 All the code is already merged in **[`arbrown/factorio-substrate` PR #2](https://github.com/arbrown/factorio-substrate/pull/2)** (built on [Agent Substrate](https://github.com/agent-substrate/substrate)):
 
 * [`manifests/computeclass.yaml`](https://github.com/arbrown/factorio-substrate/blob/26ae265d4529a91dd83816360d40235c50009dd8/manifests/computeclass.yaml) & [`manifests/workerpool.yaml`](https://github.com/arbrown/factorio-substrate/blob/26ae265d4529a91dd83816360d40235c50009dd8/manifests/workerpool.yaml) — 6-tier x86 + Axion cascade and ARM64 tolerations.
-* [`hack/switch-arch.sh`](https://github.com/arbrown/factorio-substrate/blob/26ae265d4529a91dd83816360d40235c50009dd8/hack/switch-arch.sh) & [`cmd/factorio-gateway/main.go`](https://github.com/arbrown/factorio-substrate/blob/280372b0ce087599d65602526ecc585be416c884/cmd/factorio-gateway/main.go) — Safe arch switching and the UDP wake-hold lock.
+* [`hack/switch-arch.sh`](https://github.com/arbrown/factorio-substrate/blob/280372b0ce087599d65602526ecc585be416c884/hack/switch-arch.sh) & [`cmd/factorio-gateway/main.go`](https://github.com/arbrown/factorio-substrate/blob/280372b0ce087599d65602526ecc585be416c884/cmd/factorio-gateway/main.go) — Safe arch switching and the UDP wake-hold lock.
 * [`hack/test-arch-migration.sh`](https://github.com/arbrown/factorio-substrate/blob/26ae265d4529a91dd83816360d40235c50009dd8/hack/test-arch-migration.sh) & [`TRADEOFFS.md`](https://github.com/arbrown/factorio-substrate/blob/26ae265d4529a91dd83816360d40235c50009dd8/TRADEOFFS.md) — 5-phase migration proof and Trade-off #16.
 
 Not bad for a hobby server: multi-zone Spot pricing, automatic x86-to-Axion fallback, and sub-200ms wakes once it lands on ARM64. Are you mixing x86 and Axion in your own GKE ComputeClasses yet? Let me know how it's holding up!
